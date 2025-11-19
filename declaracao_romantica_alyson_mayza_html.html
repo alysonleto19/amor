@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alyson ❤️ Mayza — Nossa História</title>
+  <style>
+    :root{--bg1:#ff5f7a;--bg2:#ffb3c6;--glass: rgba(255,255,255,0.08);--accent:#fff}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans",sans-serif;color:#111}
+    body{
+      background: radial-gradient(1200px 600px at 10% 20%, rgba(255,255,255,0.06), transparent),
+                  linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:24px;
+    }
+    .card{
+      width:100%;max-width:980px;background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03));
+      border-radius:18px;padding:28px;backdrop-filter: blur(6px);box-shadow:0 10px 30px rgba(14,14,14,0.18);
+      position:relative;overflow:hidden;
+    }
+    header{display:flex;gap:18px;align-items:center}
+    .names{font-size:1.6rem;font-weight:700;color:var(--accent)}
+    .subtitle{font-size:0.95rem;color:rgba(255,255,255,0.92);opacity:0.95}
+    .vows{margin-top:18px;background:linear-gradient(90deg,rgba(255,255,255,0.03),transparent);padding:18px;border-radius:12px}
+    .vows p{margin:6px 0;font-size:1.05rem;color:#fff}
+    .counter{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+    .time-pill{background:var(--glass);padding:14px 16px;border-radius:12px;min-width:110px;text-align:center;color:#fff}
+    .time-pill .num{font-weight:700;font-size:1.25rem}
+    .time-pill .label{font-size:0.78rem;opacity:0.9}
+    .photos{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+    .upload-btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,0.06);cursor:pointer;border:1px dashed rgba(255,255,255,0.12);color:#fff}
+    .thumb{width:120px;height:120px;border-radius:10px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,0.25)}
+    .controls{display:flex;gap:10px;margin-top:16px;align-items:center}
+    .btn{padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.08);border:none;color:#fff;cursor:pointer}
+    .small{font-size:0.86rem}
+    footer{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+    /* floating hearts */
+    .hearts{position:absolute;inset:0;pointer-events:none}
+    .heart{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(45deg,#fff6,#fff4);opacity:0.85;border-radius:6px}
+    .heart::before,.heart::after{content:'';position:absolute;background:inherit;border-radius:50%}
+    .heart::before{width:22px;height:22px;top:-11px;left:0}
+    .heart::after{width:22px;height:22px;left:11px;top:0}
+
+    /* responsive */
+    @media (max-width:640px){
+      .card{padding:18px}
+      .names{font-size:1.25rem}
+      .time-pill{min-width:84px;padding:10px}
+      .thumb{width:96px;height:96px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="hearts" aria-hidden="true"></div>
+    <header>
+      <div>
+        <div class="names">Alyson ❤️ Mayza</div>
+        <div class="subtitle">Juntos desde 24/11/2024 às 00:00 — contagem ao vivo abaixo</div>
+      </div>
+    </header>
+
+    <section class="vows" aria-label="Votos">
+      <p>Prometo ser fiel, Te proteger, Te amar, Estar ao seu lado sempre, Lutarei contra tudo e todos por você, Lhe prometo fazer de tudo para termos o futuro que sonhamos! Eu te amo eternamente minha princesa!!</p>
+      <p>A lua está linda hoje, não é? 💖</p>
+    </section>
+
+    <section class="counter" aria-live="polite" aria-atomic="true">
+      <div class="time-pill"><div class="num" id="years">0</div><div class="label">anos</div></div>
+      <div class="time-pill"><div class="num" id="months">0</div><div class="label">meses</div></div>
+      <div class="time-pill"><div class="num" id="days">0</div><div class="label">dias</div></div>
+      <div class="time-pill"><div class="num" id="hours">0</div><div class="label">horas</div></div>
+      <div class="time-pill"><div class="num" id="minutes">0</div><div class="label">minutos</div></div>
+      <div class="time-pill"><div class="num" id="seconds">0</div><div class="label">segundos</div></div>
+    </section>
+
+    <section class="photos" aria-label="Fotos">
+      <label class="upload-btn" for="photoInput">➕ Adicionar fotos</label>
+      <input id="photoInput" type="file" accept="image/*" multiple style="display:none" />
+      <div id="preview" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+    </section>
+
+    <div class="controls">
+      <button class="btn small" id="downloadBtn">Baixar HTML</button>
+      <button class="btn small" id="resetPhotos">Remover fotos</button>
+      <div style="flex:1"></div>
+      <div style="font-size:0.9rem;color:rgba(255,255,255,0.9)">Feito com ❤️ por Alyson</div>
+    </div>
+
+    <footer>
+      <div style="font-size:0.85rem;color:rgba(255,255,255,0.85)">Toque em "Adicionar fotos" para mostrar memórias — elas aparecem aqui.</div>
+      <div style="font-size:0.85rem;color:rgba(255,255,255,0.85)">Dica: arraste e solte nas pastas do seu PC para salvar as imagens depois.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Config
+    const relationshipStart = new Date('2024-11-24T00:00:00'); // data informada
+
+    // Counter that shows years, months, days, hours, minutes, seconds
+    function updateCounter(){
+      const now = new Date();
+      let years = now.getFullYear() - relationshipStart.getFullYear();
+
+      // Build a tentative anniversary date this year
+      const annivThisYear = new Date(relationshipStart);
+      annivThisYear.setFullYear(relationshipStart.getFullYear() + years);
+
+      if (annivThisYear > now) { years -= 1; annivThisYear.setFullYear(annivThisYear.getFullYear() - 1); }
+
+      // months/days/hms via iterative subtraction
+      let temp = new Date(annivThisYear);
+      let months = 0;
+      while(true){
+        const next = new Date(temp);
+        next.setMonth(next.getMonth()+1);
+        if(next<=now){ temp = next; months++; } else break;
+      }
+      // days/hours/mins/secs
+      const diffMs = now - temp;
+      const days = Math.floor(diffMs / (1000*60*60*24));
+      const hours = Math.floor(diffMs / (1000*60*60)) % 24;
+      const minutes = Math.floor(diffMs / (1000*60)) % 60;
+      const seconds = Math.floor(diffMs / 1000) % 60;
+
+      document.getElementById('years').textContent = years;
+      document.getElementById('months').textContent = months;
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = hours.toString().padStart(2,'0');
+      document.getElementById('minutes').textContent = minutes.toString().padStart(2,'0');
+      document.getElementById('seconds').textContent = seconds.toString().padStart(2,'0');
+    }
+    updateCounter();
+    setInterval(updateCounter,1000);
+
+    // Photo upload preview
+    const input = document.getElementById('photoInput');
+    const preview = document.getElementById('preview');
+    const resetBtn = document.getElementById('resetPhotos');
+
+    input.addEventListener('change', (e)=>{
+      const files = Array.from(e.target.files).slice(0,12);
+      preview.innerHTML = '';
+      files.forEach((file, i)=>{
+        const reader = new FileReader();
+        reader.onload = function(ev){
+          const div = document.createElement('div');
+          div.style.position='relative';
+          const img = document.createElement('img');
+          img.src = ev.target.result; img.className='thumb';
+          img.alt = `Foto ${i+1}`;
+          div.appendChild(img);
+          const rem = document.createElement('button');
+          rem.textContent='✖'; rem.className='btn small';
+          rem.style.position='absolute'; rem.style.right='6px'; rem.style.top='6px';
+          rem.addEventListener('click', ()=>{ div.remove(); });
+          div.appendChild(rem);
+          preview.appendChild(div);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    resetBtn.addEventListener('click', ()=>{ preview.innerHTML=''; input.value=''; });
+
+    // Download full HTML (current DOM) so user can save a local copy with chosen photos embedded (data URLs)
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const doc = `<!doctype html>` + '\n' + document.documentElement.outerHTML;
+      const blob = new Blob([doc], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'declaracao-alyson-mayza.html';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // floating hearts animation generator
+    const hearts = document.querySelector('.hearts');
+    function spawnHeart(){
+      const h = document.createElement('div'); h.className='heart';
+      const left = Math.random()*100; const top = Math.random()*80 + 5;
+      h.style.left = left + '%'; h.style.top = top + '%';
+      const scale = 0.6 + Math.random()*1.4; h.style.transform += ` scale(${scale})`;
+      hearts.appendChild(h);
+      const dur = 6000 + Math.random()*5000;
+      h.animate([
+        { transform: h.style.transform + ' translateY(0) rotate(0)', opacity:1 },
+        { transform: h.style.transform + ' translateY(-140px) rotate(180deg)', opacity:0 }
+      ],{duration:dur,iterations:1,easing:'ease-out'}).onfinish = ()=> h.remove();
+    }
+    setInterval(spawnHeart,650);
+
+    // Friendly accessibility: if prefers-reduced-motion, reduce animations
+    try{
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if(mq.matches){ clearInterval(); /* no-op; browsers ignore but keep for intent */ }
+    }catch(e){}
+
+  </script>
+</body>
+</html>
